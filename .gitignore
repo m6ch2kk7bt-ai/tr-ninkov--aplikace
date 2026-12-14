@@ -1,0 +1,27 @@
+# Systémové soubory
+.DS_Store
+Thumbs.db
+
+# Nastavení editorů
+.vscode/
+.idea/
+
+# Hesla a tajné klíče
+.env
+.env.*
+!.env.example
+
+# Stažené knihovny
+node_modules/
+.venv/
+venv/
+__pycache__/
+
+# Výsledky sestavení aplikace
+dist/
+build/
+
+# Logy a dočasné soubory
+*.log
+*.tmp
+coverage/
