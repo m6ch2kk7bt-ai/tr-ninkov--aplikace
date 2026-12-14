@@ -44,6 +44,17 @@ function ulozData() {
   }
 }
 
+// Přepíše uložená data jinými (při importu). Vrátí true, když se to povedlo.
+// Proměnná data se tím nezmění, proto je potom potřeba znovu načíst stránku.
+function nahradData(novaData) {
+  try {
+    localStorage.setItem(KLIC, JSON.stringify(novaData));
+    return true;
+  } catch (chyba) {
+    return false;
+  }
+}
+
 // Vrátí číslo pro novou položku. Každé číslo se použije jen jednou.
 function noveId() {
   const id = data.dalsiId;

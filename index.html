@@ -27,6 +27,14 @@
         <p id="zadne-plany">Zatím nemáš žádný plán.</p>
         <!-- Seznam plní js/plany.js -->
         <ul id="seznam-planu" class="seznam"></ul>
+
+        <!-- Export a import všech dat, stará se o ně js/zaloha.js -->
+        <h2>Záloha dat</h2>
+        <p class="karta-popis">Export uloží plány i tréninky do souboru. Import je z něj zase načte.</p>
+        <button id="exportovat-data" type="button" class="tlacitko-vedlejsi tlacitko-siroke">Exportovat data</button>
+        <button id="importovat-data" type="button" class="tlacitko-vedlejsi tlacitko-siroke">Importovat data</button>
+        <input id="soubor-zalohy" type="file" accept=".json,application/json" aria-label="Soubor se zálohou" hidden>
+        <p id="chyba-zalohy" class="chyba" role="alert"></p>
       </div>
 
       <!-- Úprava jednoho plánu, otevře se klepnutím na plán v přehledu -->
@@ -125,6 +133,7 @@
   <script src="js/plany.js"></script>
   <script src="js/trenink.js"></script>
   <script src="js/historie.js"></script>
+  <script src="js/zaloha.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
