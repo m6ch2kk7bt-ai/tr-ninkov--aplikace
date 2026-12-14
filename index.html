@@ -13,7 +13,18 @@
   <main>
     <section id="obrazovka-plany" class="obrazovka">
       <h1>Plány</h1>
-      <p>Tady budou tvoje tréninkové plány.</p>
+
+      <form id="formular-plan">
+        <label for="nazev-planu">Název nového plánu</label>
+        <input id="nazev-planu" type="text" maxlength="40" placeholder="např. Vršek" autocomplete="off">
+        <!-- Sem JavaScript napíše, co je špatně -->
+        <p id="chyba-planu" class="chyba" role="alert"></p>
+        <button type="submit" class="tlacitko-hlavni">Přidat plán</button>
+      </form>
+
+      <p id="zadne-plany">Zatím nemáš žádný plán.</p>
+      <!-- Seznam plní js/plany.js -->
+      <ul id="seznam-planu" class="seznam"></ul>
     </section>
 
     <section id="obrazovka-trenink" class="obrazovka" hidden>
@@ -34,6 +45,9 @@
     <button type="button" data-obrazovka="historie">Historie</button>
   </nav>
 
+  <!-- Na pořadí záleží: data.js musí být první, ostatní ho používají -->
+  <script src="js/data.js"></script>
+  <script src="js/plany.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

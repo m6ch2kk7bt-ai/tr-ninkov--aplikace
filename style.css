@@ -6,6 +6,7 @@
   --text-slaby: #5b626b;
   --hlavni-barva: #1f5fbf;
   --linka: #d9dde2;
+  --cervena: #b3261e;
   --vyska-menu: 64px;
 }
 
@@ -65,4 +66,76 @@ h1 {
   border-top-color: var(--hlavni-barva);
   color: var(--hlavni-barva);
   font-weight: 600;
+}
+
+/* Formuláře */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--text-slaby);
+  border-radius: 10px;
+  background: var(--plocha);
+  color: var(--text);
+  font: inherit;
+}
+
+.chyba {
+  margin: 6px 0;
+  color: var(--cervena);
+}
+
+/* Velké tlačítko přes celou šířku */
+.tlacitko-hlavni {
+  width: 100%;
+  height: 56px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 10px;
+  background: var(--hlavni-barva);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Seznam karet */
+.seznam {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.karta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--linka);
+  border-radius: 10px;
+  background: var(--plocha);
+}
+
+.karta-nazev {
+  flex: 1; /* název zabere volné místo a tlačítko zůstane vpravo */
+  min-width: 0;
+  overflow-wrap: anywhere; /* dlouhý název se zalomí */
+  font-weight: 600;
+}
+
+.tlacitko-smazat {
+  height: 48px;
+  padding: 0 12px;
+  border: none;
+  background: none;
+  color: var(--cervena);
+  font: inherit;
+  cursor: pointer;
 }
