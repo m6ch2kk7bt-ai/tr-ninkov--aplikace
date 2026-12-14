@@ -24,6 +24,11 @@ function ukazObrazovku(nazev) {
     vykresliVyberPlanu();
   }
 
+  // Historie se otevře vždy seznamem, ve kterém už je i poslední trénink
+  if (nazev === "historie") {
+    ukazSeznamTreninku();
+  }
+
   // Nová obrazovka začíná vždy nahoře
   window.scrollTo(0, 0);
 }

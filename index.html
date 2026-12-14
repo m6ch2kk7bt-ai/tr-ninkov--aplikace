@@ -92,8 +92,23 @@
     </section>
 
     <section id="obrazovka-historie" class="obrazovka" hidden>
-      <h1>Historie</h1>
-      <p>Tady uvidíš dokončené tréninky.</p>
+      <!-- Seznam dokončených tréninků -->
+      <div id="prehled-historie">
+        <h1>Historie</h1>
+        <p id="zadne-treninky">Zatím nemáš žádný dokončený trénink.</p>
+        <!-- Týdny a jejich tréninky plní js/historie.js -->
+        <div id="seznam-treninku"></div>
+      </div>
+
+      <!-- Detail jednoho tréninku, otevře se klepnutím na trénink v seznamu -->
+      <div id="detail-treninku" hidden>
+        <button id="zpet-na-historii" type="button" class="tlacitko-vedlejsi">‹ Zpět na historii</button>
+        <h1 id="nadpis-detailu"></h1>
+        <p id="datum-detailu" class="karta-popis"></p>
+        <!-- Karty cviků plní js/historie.js -->
+        <div id="cviky-detailu"></div>
+        <button id="smazat-trenink" type="button" class="tlacitko-smazat tlacitko-zahodit">Smazat trénink</button>
+      </div>
     </section>
   </main>
 
@@ -109,6 +124,7 @@
   <script src="js/pomocne.js"></script>
   <script src="js/plany.js"></script>
   <script src="js/trenink.js"></script>
+  <script src="js/historie.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

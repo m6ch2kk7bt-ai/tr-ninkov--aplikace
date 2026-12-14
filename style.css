@@ -249,6 +249,16 @@ input {
   border-bottom: 1px solid var(--linka);
 }
 
+/* Tréninky jednoho týdne, hned pod nadpisem týdne */
+.seznam-tydne {
+  margin-top: 0;
+}
+
+/* V historii není u série tlačítko, výšku řádku proto dělá okraj */
+.serie-historie li {
+  padding: 10px 0;
+}
+
 /* Zpráva o dokončeném tréninku */
 .zprava {
   font-weight: 600;

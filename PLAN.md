@@ -6,5 +6,5 @@
 - [x] 4. Spuštění tréninku: výběr plánu, zápis a smazání série, průběžné ukládání
 - [x] 5. Dokončení tréninku: tlačítka Dokončit a Zahodit
 - [x] 6. Minule: u cviku je vidět poslední dokončený výkon
-- [ ] 7. Historie: seznam tréninků od nejnovějšího, po klepnutí detail
+- [x] 7. Historie: seznam tréninků od nejnovějšího, po klepnutí detail
 - [ ] 8. Doladění: prázdné stavy, chybné vstupy, velikost tlačítek
