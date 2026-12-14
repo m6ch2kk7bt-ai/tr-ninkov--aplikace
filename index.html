@@ -6,6 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tréninkový deník</title>
   <link rel="stylesheet" href="style.css">
+
+  <!-- PWA: díky těmto řádkům jde aplikace přidat na plochu telefonu -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#101214">
+  <link rel="icon" href="ikony/ikona-192.png" type="image/png">
+  <!-- Ikona, název a barva horní lišty pro iPhone -->
+  <link rel="apple-touch-icon" href="ikony/ikona-180.png">
+  <meta name="apple-mobile-web-app-title" content="Trénink">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
 </head>
 <body>
 
@@ -14,7 +23,45 @@
     <section id="obrazovka-plany" class="obrazovka">
       <!-- Přehled všech plánů -->
       <div id="prehled-planu">
-        <h1>Plány</h1>
+        <div class="zahlavi">
+          <h1>Plány</h1>
+          <!-- Ozubené kolo: kruh s otvorem a kolem něj přerušovaná čára jako zuby -->
+          <button id="otevrit-nastaveni" type="button" class="tlacitko-ikona" aria-label="Nastavení" aria-expanded="false" aria-controls="nastaveni">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" aria-hidden="true">
+              <circle cx="12" cy="12" r="5.5" stroke-width="3"/>
+              <circle cx="12" cy="12" r="9" stroke-width="4" stroke-dasharray="3.53 3.54"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Nastavení, otevírá ho ozubené kolo. O otevírání se stará js/nastaveni.js -->
+        <div id="nastaveni" class="nastaveni" hidden>
+          <button id="otevrit-paletu" type="button" class="radek-nastaveni" aria-expanded="false" aria-controls="paleta-barev">
+            <span>
+              <span class="karta-nazev">Barva tlačítek</span>
+              <span id="nazev-barvy" class="karta-popis"></span>
+            </span>
+            <span class="sipka" aria-hidden="true">›</span>
+          </button>
+          <!-- Barvy do palety přidá js/barvy.js -->
+          <div id="paleta-barev" class="paleta vyjizdeci" hidden></div>
+
+          <button id="otevrit-zalohu" type="button" class="radek-nastaveni" aria-expanded="false" aria-controls="zaloha-dat">
+            <span>
+              <span class="karta-nazev">Záloha dat</span>
+              <span class="karta-popis">Export a import</span>
+            </span>
+            <span class="sipka" aria-hidden="true">›</span>
+          </button>
+          <!-- Export a import všech dat, stará se o ně js/zaloha.js -->
+          <div id="zaloha-dat" class="vyjizdeci" hidden>
+            <p class="karta-popis">Export uloží plány i tréninky do souboru. Import je z něj zase načte.</p>
+            <button id="exportovat-data" type="button" class="tlacitko-vedlejsi tlacitko-siroke">Exportovat data</button>
+            <button id="importovat-data" type="button" class="tlacitko-vedlejsi tlacitko-siroke">Importovat data</button>
+            <input id="soubor-zalohy" type="file" accept=".json,application/json" aria-label="Soubor se zálohou" hidden>
+            <p id="chyba-zalohy" class="chyba" role="alert"></p>
+          </div>
+        </div>
 
         <form id="formular-plan">
           <label for="nazev-planu">Název nového plánu</label>
@@ -27,14 +74,6 @@
         <p id="zadne-plany">Zatím nemáš žádný plán.</p>
         <!-- Seznam plní js/plany.js -->
         <ul id="seznam-planu" class="seznam"></ul>
-
-        <!-- Export a import všech dat, stará se o ně js/zaloha.js -->
-        <h2>Záloha dat</h2>
-        <p class="karta-popis">Export uloží plány i tréninky do souboru. Import je z něj zase načte.</p>
-        <button id="exportovat-data" type="button" class="tlacitko-vedlejsi tlacitko-siroke">Exportovat data</button>
-        <button id="importovat-data" type="button" class="tlacitko-vedlejsi tlacitko-siroke">Importovat data</button>
-        <input id="soubor-zalohy" type="file" accept=".json,application/json" aria-label="Soubor se zálohou" hidden>
-        <p id="chyba-zalohy" class="chyba" role="alert"></p>
       </div>
 
       <!-- Úprava jednoho plánu, otevře se klepnutím na plán v přehledu -->
@@ -130,10 +169,16 @@
   <!-- Na pořadí záleží: data.js a pomocne.js musí být první, ostatní je používají -->
   <script src="js/data.js"></script>
   <script src="js/pomocne.js"></script>
+  <script src="js/barvy.js"></script>
+  <script src="js/nastaveni.js"></script>
   <script src="js/plany.js"></script>
+  <script src="js/obrazky.js"></script>
+  <script src="js/prirovnani.js"></script>
   <script src="js/trenink.js"></script>
   <script src="js/historie.js"></script>
   <script src="js/zaloha.js"></script>
   <script src="js/app.js"></script>
+  <!-- Zapne fungování offline -->
+  <script src="js/pwa.js"></script>
 </body>
 </html>

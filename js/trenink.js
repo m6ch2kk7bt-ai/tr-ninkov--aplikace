@@ -320,6 +320,29 @@ tlacitkoDokoncit.addEventListener("click", function () {
   vykresliTrenink();
   zpravaTreninku.textContent = "Trénink „" + trenink.planNazev + "“ je dokončený ("
     + new Date(trenink.konec).toLocaleDateString("cs-CZ") + ").";
+
+  // Pod zprávu přidáme velkým písmem součet. toLocaleString oddělí tisíce: 1 250
+  const vaha = nazvedanaVaha(trenink);
+  const soucet = document.createElement("strong");
+  soucet.className = "nazvedano";
+  soucet.textContent = vaha.toLocaleString("cs-CZ", { maximumFractionDigits: 2 }) + " kg";
+
+  // A pod součet vtipné přirovnání z js/prirovnani.js
+  const prirovnani = najdiPrirovnani(vaha);
+  const textPrirovnani = document.createElement("span");
+  textPrirovnani.className = "prirovnani";
+  textPrirovnani.textContent = "Jako bys zvedl " + prirovnani.co + "!";
+  const vahaPrirovnani = document.createElement("span");
+  vahaPrirovnani.className = "karta-popis";
+  vahaPrirovnani.textContent = prirovnani.vaha;
+
+  zpravaTreninku.append(
+    " Celkem nazvedáno:",
+    soucet,
+    vytvorObrazek(prirovnani.obrazek, prirovnani.pocet),
+    textPrirovnani,
+    vahaPrirovnani
+  );
   window.scrollTo(0, 0);
 });
 

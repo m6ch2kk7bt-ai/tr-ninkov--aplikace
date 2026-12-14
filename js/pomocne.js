@@ -42,6 +42,18 @@ function serieNaText(serie) {
   return vahaNaText(serie.vaha) + " kg × " + serie.opakovani;
 }
 
+// Sečte nazvedanou váhu za celý trénink v kg.
+// Každá série přidá váhu krát opakování, např. 100 kg × 3 = 300 kg.
+function nazvedanaVaha(trenink) {
+  let soucet = 0;
+  for (const cvik of trenink.cviky) {
+    for (const serie of cvik.serie) {
+      soucet = soucet + serie.vaha * serie.opakovani;
+    }
+  }
+  return soucet;
+}
+
 // Vypíše počet sérií se správným tvarem: 1 série, 3 série, 5 sérií
 function pocetSeriiNaText(pocet) {
   return pocet + (pocet < 5 ? " série" : " sérií");

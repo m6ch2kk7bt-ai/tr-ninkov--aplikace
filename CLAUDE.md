@@ -13,3 +13,5 @@ Osobní webová aplikace pro plánování tréninků a zapisování výkonů v p
 - Pracuj po malých krocích a po každé změně mi napiš, jak ji vyzkoušet
 - Nepřidávej knihovny ani nástroje bez mého souhlasu
 - Když si nejsi jistý zadáním, zeptej se
+git add .
+git commit -m "Založení projektu"

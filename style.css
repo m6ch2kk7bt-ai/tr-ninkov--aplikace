@@ -1,18 +1,29 @@
 /* Barvy a rozměry na jednom místě, ať se dají snadno změnit */
 :root {
-  --pozadi: #f4f5f7;
-  --plocha: #ffffff;
-  --text: #1c1f23;
-  --text-slaby: #5b626b;
-  --hlavni-barva: #1f5fbf;
-  --linka: #d9dde2;
-  --cervena: #b3261e;
-  --vyska-menu: 64px;
+  color-scheme: dark; /* i prvky prohlížeče (posuvník, nabídky) budou tmavé */
+  --pozadi: #101214;
+  --plocha: #1b1e22;
+  --plocha-svetlejsi: #282c32;
+  --text: #f3f4f6;
+  --text-slaby: #a9b0ba;
+  --hlavni-barva: #2dd4cf; /* výchozí, jinou jde vybrat v aplikaci (js/barvy.js) */
+  --text-na-hlavni: #17181a;
+  --linka: #353a42;
+  --okraj-pole: #747d8a;
+  --cervena: #ff8a80;
+  --zaobleni: 16px;
+  --vyska-tlacitka: 64px;
+  --vyska-menu: 72px;
 }
 
 /* Šířka prvků bude včetně vnitřních okrajů, lépe se s tím počítá */
 * {
   box-sizing: border-box;
+}
+
+/* Schované prvky zůstanou schované, i kdyby jim jiné pravidlo měnilo display */
+[hidden] {
+  display: none !important;
 }
 
 body {
@@ -29,18 +40,41 @@ main {
   max-width: 600px;
   margin: 0 auto;
   padding: 16px;
-  padding-bottom: calc(var(--vyska-menu) + env(safe-area-inset-bottom) + 16px);
+  padding-top: calc(env(safe-area-inset-top) + 16px);
+  padding-bottom: calc(var(--vyska-menu) + env(safe-area-inset-bottom) + 24px);
 }
 
 h1 {
   margin: 8px 0 16px;
   overflow-wrap: anywhere;
-  font-size: 28px;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.15;
 }
 
 h2 {
-  margin: 24px 0 8px;
+  margin: 32px 0 8px;
   font-size: 22px;
+  line-height: 1.25;
+}
+
+/* Společné pro všechna tlačítka */
+button {
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation; /* rychlé dvojí klepnutí stránku nepřiblíží */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Při stisku tlačítko trochu ztmavne, ať je poznat, že klepnutí zabralo */
+button:active:not(:disabled) {
+  filter: brightness(0.8);
+}
+
+/* Rámeček kolem prvku vybraného klávesnicí */
+button:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
 }
 
 /* Spodní menu je pořád vidět a dosáhneš na něj palcem */
@@ -60,18 +94,21 @@ h2 {
   flex: 1; /* všechna tlačítka jsou stejně široká */
   height: var(--vyska-menu);
   border: none;
-  border-top: 3px solid transparent;
+  border-top: 4px solid transparent;
   background: none;
   color: var(--text-slaby);
-  font: inherit;
-  cursor: pointer;
+  font-weight: 600;
+}
+
+.menu button:focus-visible {
+  outline-offset: -4px; /* jinak by rámeček přečníval mimo displej */
 }
 
 /* Tlačítko právě otevřené obrazovky */
 .menu button[aria-current="page"] {
   border-top-color: var(--hlavni-barva);
   color: var(--hlavni-barva);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 /* Formuláře */
@@ -83,14 +120,34 @@ label {
 
 input {
   width: 100%;
-  height: 52px;
-  padding: 0 14px;
-  border: 1px solid var(--text-slaby);
-  border-radius: 10px;
-  background: var(--plocha);
+  height: 60px;
+  padding: 0 16px;
+  border: 2px solid var(--okraj-pole);
+  border-radius: var(--zaobleni);
+  background: var(--plocha-svetlejsi);
   color: var(--text);
   font: inherit;
   font-weight: 400;
+}
+
+input::placeholder {
+  color: var(--text-slaby);
+  opacity: 1;
+}
+
+input:focus {
+  border-color: var(--hlavni-barva);
+  outline: 1px solid var(--hlavni-barva);
+}
+
+/* Pole pro čísla (váha, opakování, série) jsou větší, ať se dobře trefují i čtou */
+input[inputmode] {
+  height: 80px;
+  margin-top: 6px;
+  padding: 0 8px;
+  font-size: 36px;
+  font-weight: 700;
+  text-align: center;
 }
 
 /* Dvě pole vedle sebe, např. váha a opakování */
@@ -98,46 +155,147 @@ input {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .chyba {
   margin: 6px 0;
   color: var(--cervena);
+  font-weight: 600;
 }
 
 /* Velké tlačítko přes celou šířku */
 .tlacitko-hlavni {
   width: 100%;
-  height: 56px;
+  min-height: var(--vyska-tlacitka);
   margin-top: 6px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--zaobleni);
   background: var(--hlavni-barva);
-  color: #ffffff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+  color: var(--text-na-hlavni);
+  font-size: 20px;
+  font-weight: 700;
 }
 
 /* Méně důležité tlačítko */
 .tlacitko-vedlejsi {
-  min-height: 48px;
-  padding: 0 16px;
-  border: 1px solid var(--hlavni-barva);
-  border-radius: 10px;
-  background: var(--plocha);
-  color: var(--hlavni-barva);
-  font: inherit;
+  min-height: 56px;
+  padding: 0 20px;
+  border: 1px solid var(--linka);
+  border-radius: var(--zaobleni);
+  background: var(--plocha-svetlejsi);
+  color: var(--text);
   font-weight: 600;
-  cursor: pointer;
 }
 
 /* Tlačítko přes celou šířku */
 .tlacitko-siroke {
   width: 100%;
-  min-height: 56px;
-  margin-top: 6px;
+  min-height: var(--vyska-tlacitka);
+  margin-top: 12px;
+}
+
+/* Nadpis vlevo, ozubené kolo vpravo */
+.zahlavi {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+/* Ikona je malá, ale plocha na klepnutí kolem ní je větší */
+.tlacitko-ikona {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-right: -12px; /* ikona tak lícuje s pravým okrajem obsahu */
+  padding: 0;
+  border: none;
+  border-radius: var(--zaobleni);
+  background: none;
+  color: var(--text-slaby);
+}
+
+.tlacitko-ikona[aria-expanded="true"] {
+  color: var(--hlavni-barva);
+}
+
+/* Otevřené nastavení */
+.nastaveni {
+  margin-bottom: 24px;
+  padding: 0 16px;
+  border: 1px solid var(--linka);
+  border-radius: var(--zaobleni);
+  background: var(--plocha);
+}
+
+.radek-nastaveni {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 72px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  text-align: left;
+}
+
+.sipka {
+  color: var(--text-slaby);
+  font-size: 28px;
+}
+
+/* Čára mezi řádky nastavení */
+* + .radek-nastaveni {
+  border-top: 1px solid var(--linka);
+}
+
+/* U rozbaleného řádku šipka ukazuje dolů */
+.radek-nastaveni[aria-expanded="true"] .sipka {
+  transform: rotate(90deg);
+}
+
+/* Paleta barev: čtyři barvy v řadě */
+.paleta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* Rozbalená část nastavení (paleta, záloha) při otevření plynule vyjede */
+.vyjizdeci {
+  padding: 8px 0 16px;
+  animation: vyjeti 0.2s ease-out;
+}
+
+@keyframes vyjeti {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+/* Kdo má v telefonu omezené animace, tomu se ukáže rovnou */
+@media (prefers-reduced-motion: reduce) {
+  .vyjizdeci {
+    animation: none;
+  }
+}
+
+.barva {
+  height: var(--vyska-tlacitka);
+  border: none;
+  border-radius: var(--zaobleni);
+  color: var(--text-na-hlavni);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Vybraná barva má kolem sebe světlý rámeček */
+.barva[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--pozadi), 0 0 0 6px var(--text);
 }
 
 /* Seznam karet */
@@ -154,7 +312,7 @@ input {
   margin-bottom: 12px;
   padding: 8px 8px 8px 16px;
   border: 1px solid var(--linka);
-  border-radius: 10px;
+  border-radius: var(--zaobleni);
   background: var(--plocha);
 }
 
@@ -167,14 +325,12 @@ input {
 
 /* Část karty, na kterou se dá klepnout */
 .karta-tlacitko {
-  min-height: 56px;
+  min-height: 64px;
   padding: 0;
   border: none;
   background: none;
   color: inherit;
-  font: inherit;
   text-align: left;
-  cursor: pointer;
 }
 
 .karta-tlacitko:disabled {
@@ -185,17 +341,18 @@ input {
 .karta-nazev {
   display: block;
   overflow-wrap: anywhere; /* dlouhý název se zalomí */
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
 }
 
 .tlacitko-smazat {
-  height: 48px;
+  min-height: 56px;
   padding: 0 12px;
   border: none;
+  border-radius: var(--zaobleni);
   background: none;
   color: var(--cervena);
-  font: inherit;
-  cursor: pointer;
+  font-weight: 600;
 }
 
 /* Menší šedý text pod názvem */
@@ -211,21 +368,23 @@ input {
   margin: 16px 0;
   padding: 16px;
   border: 1px solid var(--linka);
-  border-radius: 10px;
+  border-radius: var(--zaobleni);
   background: var(--plocha);
 }
 
 .karta-cviku h2 {
   margin: 0;
   overflow-wrap: anywhere;
+  font-size: 26px;
 }
 
 /* Přehled z minulého tréninku nad políčky */
 .minule {
   margin-top: 16px;
-  padding: 12px;
-  border-radius: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
   background: var(--pozadi);
+  color: var(--text-slaby);
 }
 
 .minule p {
@@ -233,6 +392,7 @@ input {
 }
 
 .minule .minule-nadpis {
+  color: var(--text);
   font-weight: 600;
 }
 
@@ -240,6 +400,9 @@ input {
   margin: 8px 0 0;
   padding: 0;
   list-style: none;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums; /* všechny číslice jsou stejně široké */
 }
 
 .serie li {
@@ -256,15 +419,66 @@ input {
 
 /* V historii není u série tlačítko, výšku řádku proto dělá okraj */
 .serie-historie li {
-  padding: 10px 0;
+  padding: 12px 0;
 }
 
-/* Zpráva o dokončeném tréninku */
+/* Zpráva o dokončeném tréninku a pořadí cviku */
 .zprava {
+  color: var(--hlavni-barva);
   font-weight: 600;
 }
 
+/* Celková nazvedaná váha po dokončení tréninku */
+.nazvedano {
+  display: block;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Vtipné přirovnání pod nazvedanou váhou */
+.prirovnani {
+  display: block;
+  margin: 8px 0 4px;
+  color: var(--text);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Obrázek k přirovnání, případně s počtem vedle */
+.obrazek {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 16px 0;
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.obrazek svg {
+  width: 180px;
+  height: 135px;
+  fill: var(--hlavni-barva);
+}
+
+/* Barvy uvnitř obrázků, seznam je na začátku js/obrazky.js */
+.o-svetla { fill: var(--text); }
+.o-seda { fill: #7f8996; }
+.o-tmava { fill: var(--pozadi); }
+
+/* Čáry nemají výplň, barví se jejich obrys */
+.o-cara {
+  fill: none;
+  stroke: var(--hlavni-barva);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.o-cara.o-svetla { stroke: var(--text); }
+.o-cara.o-seda { stroke: #7f8996; }
+.o-cara.o-tmava { stroke: var(--pozadi); }
+
 .tlacitko-zahodit {
   width: 100%;
-  margin-top: 24px; /* dál od Dokončit, ať se nepřeklepneš */
+  margin-top: 32px; /* dál od Dokončit, ať se nepřeklepneš */
 }
