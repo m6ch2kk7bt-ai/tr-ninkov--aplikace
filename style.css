@@ -34,7 +34,13 @@ main {
 
 h1 {
   margin: 8px 0 16px;
+  overflow-wrap: anywhere;
   font-size: 28px;
+}
+
+h2 {
+  margin: 24px 0 8px;
+  font-size: 22px;
 }
 
 /* Spodní menu je pořád vidět a dosáhneš na něj palcem */
@@ -84,6 +90,15 @@ input {
   background: var(--plocha);
   color: var(--text);
   font: inherit;
+  font-weight: 400;
+}
+
+/* Dvě pole vedle sebe, např. váha a opakování */
+.dvojice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
 }
 
 .chyba {
@@ -105,6 +120,26 @@ input {
   cursor: pointer;
 }
 
+/* Méně důležité tlačítko */
+.tlacitko-vedlejsi {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--hlavni-barva);
+  border-radius: 10px;
+  background: var(--plocha);
+  color: var(--hlavni-barva);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Tlačítko přes celou šířku */
+.tlacitko-siroke {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 6px;
+}
+
 /* Seznam karet */
 .seznam {
   margin: 24px 0 0;
@@ -123,9 +158,32 @@ input {
   background: var(--plocha);
 }
 
-.karta-nazev {
-  flex: 1; /* název zabere volné místo a tlačítko zůstane vpravo */
+/* Texty zaberou volné místo a tlačítko Smazat zůstane vpravo */
+.karta-texty,
+.karta-tlacitko {
+  flex: 1;
   min-width: 0;
+}
+
+/* Část karty, na kterou se dá klepnout */
+.karta-tlacitko {
+  min-height: 56px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.karta-tlacitko:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.karta-nazev {
+  display: block;
   overflow-wrap: anywhere; /* dlouhý název se zalomí */
   font-weight: 600;
 }
@@ -138,4 +196,49 @@ input {
   color: var(--cervena);
   font: inherit;
   cursor: pointer;
+}
+
+/* Menší šedý text pod názvem */
+.karta-popis {
+  display: block;
+  margin: 0;
+  color: var(--text-slaby);
+  font-size: 16px;
+}
+
+/* Trénink */
+.karta-cviku {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--linka);
+  border-radius: 10px;
+  background: var(--plocha);
+}
+
+.karta-cviku h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.serie {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.serie li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--linka);
+}
+
+/* Zpráva o dokončeném tréninku */
+.zprava {
+  font-weight: 600;
+}
+
+.tlacitko-zahodit {
+  width: 100%;
+  margin-top: 24px; /* dál od Dokončit, ať se nepřeklepneš */
 }

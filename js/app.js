@@ -19,6 +19,11 @@ function ukazObrazovku(nazev) {
     }
   }
 
+  // Plány se mezitím mohly změnit, proto jejich výběr vykreslíme znovu
+  if (nazev === "trenink") {
+    vykresliVyberPlanu();
+  }
+
   // Nová obrazovka začíná vždy nahoře
   window.scrollTo(0, 0);
 }
@@ -28,4 +33,9 @@ for (const tlacitko of tlacitkaMenu) {
   tlacitko.addEventListener("click", function () {
     ukazObrazovku(tlacitko.dataset.obrazovka);
   });
+}
+
+// Když je trénink rozdělaný, otevře se po spuštění rovnou
+if (data.rozdelanyTrenink !== null) {
+  ukazObrazovku("trenink");
 }

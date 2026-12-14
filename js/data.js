@@ -50,3 +50,26 @@ function noveId() {
   data.dalsiId = data.dalsiId + 1;
   return id;
 }
+
+// Najde cvik podle názvu (nezáleží na velikosti písmen). Když neexistuje, založí ho.
+// Díky tomu má stejný cvik ve všech plánech stejné id.
+function najdiNeboVytvorCvik(nazev) {
+  const nalezeny = data.cviky.find(function (cvik) {
+    return cvik.nazev.toLowerCase() === nazev.toLowerCase();
+  });
+  if (nalezeny !== undefined) {
+    return nalezeny;
+  }
+
+  const novyCvik = { id: noveId(), nazev: nazev };
+  data.cviky.push(novyCvik);
+  return novyCvik;
+}
+
+// Vrátí název cviku podle jeho id
+function nazevCviku(cvikId) {
+  const nalezeny = data.cviky.find(function (cvik) {
+    return cvik.id === cvikId;
+  });
+  return nalezeny === undefined ? "Neznámý cvik" : nalezeny.nazev;
+}
