@@ -1,0 +1,68 @@
+/* Barvy a rozměry na jednom místě, ať se dají snadno změnit */
+:root {
+  --pozadi: #f4f5f7;
+  --plocha: #ffffff;
+  --text: #1c1f23;
+  --text-slaby: #5b626b;
+  --hlavni-barva: #1f5fbf;
+  --linka: #d9dde2;
+  --vyska-menu: 64px;
+}
+
+/* Šířka prvků bude včetně vnitřních okrajů, lépe se s tím počítá */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--pozadi);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* Obsah obrazovek: dole je místo navíc, aby ho nepřekrývalo menu */
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+  padding-bottom: calc(var(--vyska-menu) + env(safe-area-inset-bottom) + 16px);
+}
+
+h1 {
+  margin: 8px 0 16px;
+  font-size: 28px;
+}
+
+/* Spodní menu je pořád vidět a dosáhneš na něj palcem */
+.menu {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  background: var(--plocha);
+  border-top: 1px solid var(--linka);
+  /* Místo pro čáru na spodním okraji iPhonu */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.menu button {
+  flex: 1; /* všechna tlačítka jsou stejně široká */
+  height: var(--vyska-menu);
+  border: none;
+  border-top: 3px solid transparent;
+  background: none;
+  color: var(--text-slaby);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Tlačítko právě otevřené obrazovky */
+.menu button[aria-current="page"] {
+  border-top-color: var(--hlavni-barva);
+  color: var(--hlavni-barva);
+  font-weight: 600;
+}

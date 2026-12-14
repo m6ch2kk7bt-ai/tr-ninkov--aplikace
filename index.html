@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <!-- Díky tomuto řádku se stránka na mobilu zobrazí ve správné velikosti -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tréninkový deník</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Obrazovky: vidět je vždy jen jedna, ostatní mají atribut hidden -->
+  <main>
+    <section id="obrazovka-plany" class="obrazovka">
+      <h1>Plány</h1>
+      <p>Tady budou tvoje tréninkové plány.</p>
+    </section>
+
+    <section id="obrazovka-trenink" class="obrazovka" hidden>
+      <h1>Trénink</h1>
+      <p>Tady budeš zapisovat série.</p>
+    </section>
+
+    <section id="obrazovka-historie" class="obrazovka" hidden>
+      <h1>Historie</h1>
+      <p>Tady uvidíš dokončené tréninky.</p>
+    </section>
+  </main>
+
+  <!-- Spodní menu: data-obrazovka říká, kterou obrazovku tlačítko otevře -->
+  <nav class="menu" aria-label="Hlavní menu">
+    <button type="button" data-obrazovka="plany" aria-current="page">Plány</button>
+    <button type="button" data-obrazovka="trenink">Trénink</button>
+    <button type="button" data-obrazovka="historie">Historie</button>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
