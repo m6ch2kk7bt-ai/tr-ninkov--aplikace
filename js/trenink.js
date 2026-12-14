@@ -148,7 +148,7 @@ tlacitkoPredchozi.addEventListener("click", function () {
   posunCvik(-1);
 });
 
-// Vytvoří kartu jednoho cviku: název, zapsané série a formulář na další sérii
+// Vytvoří kartu jednoho cviku: název, zapsané série, přehled z minula a formulář na další sérii
 function vytvorKartuCviku(cvik) {
   const karta = document.createElement("section");
   karta.className = "karta-cviku";
@@ -164,8 +164,38 @@ function vytvorKartuCviku(cvik) {
   seznamSerii.className = "serie";
   vykresliSerie(cvik, seznamSerii);
 
-  karta.append(nadpis, cil, seznamSerii, vytvorFormularSerie(cvik, seznamSerii));
+  karta.append(
+    nadpis,
+    cil,
+    seznamSerii,
+    vytvorPrehledMinule(cvik),
+    vytvorFormularSerie(cvik, seznamSerii)
+  );
   return karta;
+}
+
+// Vytvoří přehled z minulého tréninku: počet sérií a u každé váhu a opakování
+function vytvorPrehledMinule(cvik) {
+  const prehled = document.createElement("div");
+  prehled.className = "minule";
+
+  const nadpis = document.createElement("p");
+  nadpis.className = "minule-nadpis";
+  prehled.append(nadpis);
+
+  const serieMinule = serieZMinula(cvik.cvikId);
+  if (serieMinule.length === 0) {
+    nadpis.textContent = "Minule: zatím žádný záznam";
+    return prehled;
+  }
+  nadpis.textContent = "Minule: " + pocetSeriiNaText(serieMinule.length);
+
+  serieMinule.forEach(function (serie, index) {
+    const radek = document.createElement("p");
+    radek.textContent = (index + 1) + ". série: " + serieNaText(serie);
+    prehled.append(radek);
+  });
+  return prehled;
 }
 
 // Vykreslí série cviku. Formuláře se nedotkne,
@@ -177,7 +207,7 @@ function vykresliSerie(cvik, seznamSerii) {
     const polozka = document.createElement("li");
 
     const text = document.createElement("span");
-    text.textContent = (index + 1) + ". série: " + vahaNaText(serie.vaha) + " kg × " + serie.opakovani;
+    text.textContent = (index + 1) + ". série: " + serieNaText(serie);
 
     const popis = "Smazat " + (index + 1) + ". sérii cviku " + nazevCviku(cvik.cvikId);
     const tlacitkoSmazat = vytvorTlacitkoSmazat(popis, function () {

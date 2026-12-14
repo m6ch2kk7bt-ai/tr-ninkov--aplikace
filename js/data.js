@@ -73,3 +73,19 @@ function nazevCviku(cvikId) {
   });
   return nalezeny === undefined ? "Neznámý cvik" : nalezeny.nazev;
 }
+
+// Vrátí série cviku z posledního dokončeného tréninku, ve kterém se cvičil.
+// Nezáleží na tom, podle kterého plánu. Když se ještě necvičil, vrátí prázdné pole.
+function serieZMinula(cvikId) {
+  // Nejnovější trénink je na konci, proto jdeme odzadu
+  for (let i = data.treninky.length - 1; i >= 0; i--) {
+    const nalezeny = data.treninky[i].cviky.find(function (cvik) {
+      return cvik.cvikId === cvikId;
+    });
+    // Trénink, kde se cvik přeskočil, nás nezajímá
+    if (nalezeny !== undefined && nalezeny.serie.length > 0) {
+      return nalezeny.serie;
+    }
+  }
+  return [];
+}

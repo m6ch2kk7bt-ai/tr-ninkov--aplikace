@@ -36,3 +36,13 @@ function prectiVahu(text) {
 function vahaNaText(vaha) {
   return String(vaha).replace(".", ",");
 }
+
+// Vypíše sérii, např. "62,5 kg × 8"
+function serieNaText(serie) {
+  return vahaNaText(serie.vaha) + " kg × " + serie.opakovani;
+}
+
+// Vypíše počet sérií se správným tvarem: 1 série, 3 série, 5 sérií
+function pocetSeriiNaText(pocet) {
+  return pocet + (pocet < 5 ? " série" : " sérií");
+}

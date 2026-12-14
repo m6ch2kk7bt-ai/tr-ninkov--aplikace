@@ -220,6 +220,22 @@ input {
   overflow-wrap: anywhere;
 }
 
+/* Přehled z minulého tréninku nad políčky */
+.minule {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--pozadi);
+}
+
+.minule p {
+  margin: 0;
+}
+
+.minule .minule-nadpis {
+  font-weight: 600;
+}
+
 .serie {
   margin: 8px 0 0;
   padding: 0;
